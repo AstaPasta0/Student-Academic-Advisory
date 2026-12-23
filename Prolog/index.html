@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUST IT Expert Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ai:#2563eb;
+    --cs:#059669;
+    --is:#7c3aed;
+    --gold:#06b6d4;
+    --accent-2:#38bdf8;
+    --dark:#0f172a;
+    --dark-2:#1e293b;
+    --light:#f1f5f9;
+    --surface:#ffffff;
+    --border:rgba(15,23,42,0.09);
+    --text:#0f172a;
+    --muted:#64748b;
+    --radius:18px;
+    --shadow:0 10px 30px -10px rgba(15,23,42,0.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(6,182,212,0.08), transparent 38%),
+      radial-gradient(circle at 90% 20%, rgba(124,58,237,0.07), transparent 40%),
+      var(--light);
+    color:var(--text);
+    min-height:100vh;
+  }
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(15,23,42,0.88);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 2rem;height:64px;
+    border-bottom:1px solid rgba(56,189,248,0.22);
+  }
+  .nav-brand{font-family:'Space Grotesk',sans-serif;color:#f8fafc;font-size:1.08rem;font-weight:700;letter-spacing:-0.01em;}
+  .nav-brand small{font-size:.72rem;color:var(--accent-2);margin-left:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;background:rgba(56,189,248,0.12);padding:3px 9px;border-radius:999px;}
+  .nav-links{display:flex;gap:6px;}
+  .nav-links button{background:transparent;border:1px solid transparent;color:rgba(248,250,252,.78);padding:7px 14px;border-radius:10px;cursor:pointer;font-size:.83rem;font-weight:500;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+  .nav-links button:hover,.nav-links button.active{background:rgba(6,182,212,.16);color:#67e8f9;border-color:rgba(56,189,248,0.28);}
+  .page{display:none;padding-top:64px;min-height:100vh;}
+  .page.active{display:block;animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+  /* HOME */
+  #home .hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 55%,#0f766e 100%);
+    padding:82px 2rem 64px;text-align:center;position:relative;overflow:hidden;
+  }
+  #home .hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 0%,rgba(56,189,248,.22) 0%,transparent 65%);
+  }
+  #home .hero h1{font-family:'Space Grotesk',sans-serif;color:#fff;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.15;letter-spacing:-0.02em;position:relative;}
+  #home .hero h1 span{background:linear-gradient(90deg,#67e8f9,#38bdf8,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  #home .hero p{color:rgba(241,245,249,.78);margin-top:1rem;font-size:1.02rem;max-width:520px;margin-left:auto;margin-right:auto;position:relative;}
+  .tech-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(103,232,249,.32);border-radius:999px;padding:6px 16px;font-size:.78rem;color:#a5f3fc;margin-top:1.1rem;position:relative;backdrop-filter:blur(6px);}
+  .cta-row{margin-top:2rem;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;}
+  .btn-primary{background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;border:none;padding:12px 28px;border-radius:12px;font-size:.94rem;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 8px 24px rgba(6,182,212,0.32);transition:transform .18s,box-shadow .18s;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(6,182,212,0.42);}
+  .btn-outline{background:rgba(255,255,255,0.06);color:#f8fafc;border:1px solid rgba(255,255,255,.28);padding:12px 28px;border-radius:12px;font-size:.94rem;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+  .btn-outline:hover{border-color:#67e8f9;color:#67e8f9;background:rgba(6,182,212,0.12);}
+  .home-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px;padding:42px 2rem;max-width:920px;margin:0 auto;}
+  .prog-card{background:var(--surface);border-radius:var(--radius);padding:28px;border:1px solid var(--border);box-shadow:var(--shadow);cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .22s;position:relative;overflow:hidden;}
+  .prog-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;}
+  .prog-card.ai::before{background:linear-gradient(90deg,#1d4ed8,#38bdf8);}
+  .prog-card.cs::before{background:linear-gradient(90deg,#047857,#34d399);}
+  .prog-card.is::before{background:linear-gradient(90deg,#6d28d9,#f472b6);}
+  .prog-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px -12px rgba(15,23,42,.16);border-color:rgba(6,182,212,.35);}
+  .prog-card .badge{display:inline-block;padding:5px 13px;border-radius:999px;font-size:.76rem;font-weight:600;margin-bottom:14px;}
+  .prog-card.ai .badge{background:#dbeafe;color:#1e40af;}
+  .prog-card.cs .badge{background:#d1fae5;color:#065f46;}
+  .prog-card.is .badge{background:#ede9fe;color:#5b21b6;}
+  .prog-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.18rem;margin-bottom:8px;color:var(--dark);}
+  .prog-card p{font-size:.86rem;color:var(--muted);line-height:1.65;}
+
+  /* QUIZ */
+  .quiz-wrap{max-width:680px;margin:0 auto;padding:40px 2rem;}
+  .quiz-wrap h2{font-family:'Space Grotesk',sans-serif;font-size:1.85rem;margin-bottom:.35rem;color:var(--dark);}
+  .quiz-wrap .sub{color:var(--muted);margin-bottom:1.8rem;font-size:.92rem;}
+  .progress-bar{height:8px;background:#e2e8f0;border-radius:999px;margin-bottom:2rem;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#06b6d4,#3b82f6);border-radius:999px;transition:width .4s ease;}
+  .q-card{background:var(--surface);border-radius:var(--radius);padding:28px;border:1px solid var(--border);box-shadow:var(--shadow);}
+  .q-num{font-size:.78rem;color:#0284c7;margin-bottom:.45rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+  .q-text{font-family:'Space Grotesk',sans-serif;font-size:1.12rem;font-weight:600;margin-bottom:1.4rem;line-height:1.45;color:var(--dark);}
+  .options{display:grid;gap:10px;}
+  .opt-btn{text-align:left;padding:14px 18px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;cursor:pointer;font-size:.9rem;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);transition:all .18s;display:flex;align-items:center;gap:12px;}
+  .opt-btn .opt-letter{width:28px;height:28px;border-radius:50%;background:#f1f5f9;color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:600;flex-shrink:0;transition:all .18s;}
+  .opt-btn:hover{border-color:#06b6d4;background:#f8fafc;}
+  .opt-btn:hover .opt-letter,.opt-btn.selected .opt-letter{background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;}
+  .opt-btn.selected{border-color:#06b6d4;background:#ecfeff;box-shadow:0 4px 14px rgba(6,182,212,0.14);}
+  .q-nav{display:flex;justify-content:space-between;margin-top:1.5rem;}
+  .btn-sec{background:#fff;color:var(--dark);border:1px solid #cbd5e1;padding:10px 22px;border-radius:10px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:500;}
+  .btn-sec:hover:not(:disabled){border-color:#06b6d4;color:#0284c7;}
+  .btn-next{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border:none;padding:10px 28px;border-radius:10px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:600;}
+  .btn-next:hover{opacity:.92;}
+  .result-card{background:var(--surface);border-radius:var(--radius);padding:34px;border:1px solid var(--border);box-shadow:var(--shadow);text-align:center;}
+  .result-emoji{font-size:3rem;margin-bottom:1rem;}
+  .result-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.55rem;margin-bottom:.45rem;}
+  .result-label{display:inline-block;padding:6px 18px;border-radius:999px;font-size:.86rem;font-weight:600;margin-bottom:1rem;}
+  .result-card>p{color:var(--muted);line-height:1.75;margin-bottom:1.5rem;font-size:.94rem;}
+  .score-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;}
+  .score-item{flex:1;min-width:120px;max-width:165px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;}
+  .s-name{font-size:.76rem;font-weight:600;margin-bottom:6px;color:var(--muted);}
+  .s-bar{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:6px;}
+  .s-fill{height:100%;border-radius:999px;}
+  .ai-s .s-fill{background:linear-gradient(90deg,#2563eb,#38bdf8);}
+  .cs-s .s-fill{background:linear-gradient(90deg,#059669,#34d399);}
+  .is-s .s-fill{background:linear-gradient(90deg,#7c3aed,#f472b6);}
+  .s-pct{font-size:.86rem;font-weight:700;color:var(--dark);}
+  .result-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .btn-retake{background:#fff;color:var(--dark);border:1px solid #cbd5e1;padding:10px 22px;border-radius:10px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;}
+  .btn-explore{background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;border:none;padding:10px 22px;border-radius:10px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;}
+  .career-tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:1.3rem;}
+  .career-tag{background:#ecfeff;color:#0e7490;border:1px solid #cffafe;border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:500;}
+  .source-badge{font-size:.75rem;color:var(--muted);margin-top:.8rem;font-style:italic;}
+
+  /* PROGRAMS */
+  .prog-header{background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#0f766e 100%);padding:48px 2rem;text-align:center;}
+  .prog-header h2{font-family:'Space Grotesk',sans-serif;color:#fff;font-size:1.85rem;}
+  .prog-header p{color:rgba(226,232,240,.72);margin-top:.45rem;font-size:.92rem;}
+  .tabs{display:flex;justify-content:center;gap:8px;padding:24px 1rem 0;flex-wrap:wrap;}
+  .tab-btn{padding:9px 22px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:var(--dark);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:600;transition:all .2s;}
+  .tab-btn.ai.active{background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(37,99,235,0.28);}
+  .tab-btn.cs.active{background:linear-gradient(135deg,#047857,#10b981);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(5,150,105,0.28);}
+  .tab-btn.is.active{background:linear-gradient(135deg,#6d28d9,#db2777);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(124,58,237,0.28);}
+  .tab-content{display:none;max-width:820px;margin:24px auto;padding:0 2rem 40px;}
+  .tab-content.active{display:block;}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:22px;}
+  .info-box{background:var(--surface);border-radius:var(--radius);padding:22px;border:1px solid var(--border);box-shadow:var(--shadow);}
+  .info-box .ib-icon{font-size:1.4rem;margin-bottom:8px;}
+  .info-box h4{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:600;margin-bottom:8px;color:var(--dark);}
+  .info-box ul{padding-left:16px;font-size:.84rem;color:var(--muted);line-height:1.9;}
+  .years-grid{display:grid;gap:10px;}
+  .year-row{background:var(--surface);border-radius:12px;padding:15px 20px;border:1px solid var(--border);box-shadow:0 4px 12px rgba(15,23,42,0.04);display:flex;align-items:flex-start;gap:16px;}
+  .yr-label{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;min-width:64px;color:#0284c7;}
+  .yr-courses{font-size:.84rem;color:var(--muted);line-height:1.8;}
+
+  /* CHAT */
+  .chat-layout{max-width:720px;margin:0 auto;padding:32px 1.5rem 90px;}
+  .chat-layout h2{font-family:'Space Grotesk',sans-serif;font-size:1.65rem;margin-bottom:.3rem;color:var(--dark);}
+  .chat-layout .sub{color:var(--muted);margin-bottom:1.3rem;font-size:.9rem;}
+  .chat-box{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);height:430px;overflow-y:auto;padding:1.4rem;display:flex;flex-direction:column;gap:14px;}
+  .msg{max-width:82%;}
+  .msg.bot{align-self:flex-start;}.msg.user{align-self:flex-end;}
+  .msg-bubble{padding:12px 16px;border-radius:16px;font-size:.89rem;line-height:1.6;}
+  .bot .msg-bubble{background:#f8fafc;border:1px solid #e2e8f0;color:var(--dark);}
+  .user .msg-bubble{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;}
+  .msg-name{font-size:.71rem;color:var(--muted);margin-bottom:4px;font-weight:600;}
+  .chat-input-row{display:flex;gap:10px;margin-top:12px;}
+  .chat-input-row input{flex:1;padding:12px 16px;border-radius:12px;border:1px solid #cbd5e1;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;outline:none;background:#fff;}
+  .chat-input-row input:focus{border-color:#06b6d4;box-shadow:0 0 0 3px rgba(6,182,212,0.14);}
+  .chat-input-row button{background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;border:none;padding:12px 22px;border-radius:12px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;}
+  .quick-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+  .quick-btn{padding:7px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:var(--dark);font-size:.78rem;font-weight:500;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+  .quick-btn:hover{border-color:#06b6d4;color:#0284c7;background:#ecfeff;}
+  .typing{display:flex;align-items:center;gap:4px;padding:11px 15px;background:#f8fafc;border-radius:14px;border:1px solid #e2e8f0;width:58px;}
+  .typing span{width:6px;height:6px;background:#94a3b8;border-radius:50%;animation:bounce .9s infinite;}
+  .typing span:nth-child(2){animation-delay:.15s;}.typing span:nth-child(3){animation-delay:.3s;}
+  @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+
+  /* ABOUT */
+  .about-wrap{max-width:820px;margin:0 auto;padding:38px 2rem;}
+  .about-wrap h2{font-family:'Space Grotesk',sans-serif;font-size:1.85rem;margin-bottom:.45rem;color:var(--dark);}
+  .about-wrap .intro{color:var(--muted);line-height:1.8;margin-bottom:1.8rem;}
+  .arch-box{background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:var(--radius);padding:22px;font-family:monospace;font-size:.83rem;color:#cbd5e1;line-height:2.1;margin-bottom:1.5rem;border:1px solid rgba(56,189,248,0.2);}
+  .arch-box .hl{color:#38bdf8;font-weight:700;}
+  .arch-box .comment{color:#64748b;}
+  .swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:1.8rem;}
+  .swot-box{padding:20px;border-radius:var(--radius);border:1px solid transparent;}
+  .swot-box.s{background:#ecfdf5;border-color:#a7f3d0;}.swot-box.w{background:#fffbeb;border-color:#fde68a;}
+  .swot-box.o{background:#eff6ff;border-color:#bfdbfe;}.swot-box.t{background:#fef2f2;border-color:#fecaca;}
+  .swot-box h4{font-family:'Space Grotesk',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:8px;}
+  .swot-box.s h4{color:#065f46;}.swot-box.w h4{color:#92400e;}.swot-box.o h4{color:#1e40af;}.swot-box.t h4{color:#991b1b;}
+  .swot-box ul{padding-left:15px;font-size:.82rem;line-height:1.9;color:#334155;}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:.9rem;margin-top:1.8rem;color:var(--dark);}
+  .stack-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:.8rem;}
+  .stack-tag{background:var(--dark);color:#e2e8f0;border-radius:999px;padding:6px 14px;font-size:.79rem;font-weight:500;}
+  @media(max-width:580px){.swot-grid{grid-template-columns:1fr;}nav{padding:0 1rem;}.nav-links button{padding:5px 8px;font-size:.75rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">MUST · IT Expert Guide</div>
+  <div class="nav-links">
+    <button onclick="showPage('home')" class="active" id="nav-home">Home</button>
+    <button onclick="showPage('quiz')" id="nav-quiz">Quiz</button>
+    <button onclick="showPage('programs')" id="nav-programs">Programs</button>
+    <button onclick="showPage('about')" id="nav-about">About</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <h1>Your Guide to<br><span>MUST Faculty of IT</span></h1>
+    <p>A Prolog-powered expert system helping new students choose the right program: AI · CS · IS</p>
+    <div class="cta-row">
+      <button class="btn-primary" onclick="showPage('quiz')">Take the Quiz →</button>
+      <button class="btn-outline" onclick="showPage('programs')">Explore Programs</button>
+    </div>
+  </div>
+  <div class="home-cards">
+    <div class="prog-card ai" onclick="showProgram('ai')"><div class="badge">🤖 AI</div><h3>Artificial Intelligence</h3><p>Machine learning, neural networks, NLP, and intelligent systems.</p></div>
+    <div class="prog-card cs" onclick="showProgram('cs')"><div class="badge">💻 CS</div><h3>Computer Science</h3><p>Algorithms, software engineering, networks, and cybersecurity.</p></div>
+    <div class="prog-card is" onclick="showProgram('is')"><div class="badge">📊 IS</div><h3>Information Systems</h3><p>Databases, ERP, business intelligence, and digital transformation.</p></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="page">
+  <div class="quiz-wrap">
+    <h2>Find Your Program</h2>
+    <p class="sub">8 questions · Prolog inference engine via Flask API · Forward chaining</p>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div id="quiz-body"></div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<div id="programs" class="page">
+  <div class="prog-header"><h2>Program Information</h2><p>Data loaded from Prolog knowledge base via Flask /programs endpoint.</p></div>
+  <div class="tabs">
+    <button class="tab-btn ai active" onclick="switchTab('ai')">🤖 Artificial Intelligence</button>
+    <button class="tab-btn cs" onclick="switchTab('cs')">💻 Computer Science</button>
+    <button class="tab-btn is" onclick="switchTab('is')">📊 Information Systems</button>
+  </div>
+  <div id="tab-ai" class="tab-content active">
+    <div class="info-grid">
+      <div class="info-box"><div class="ib-icon">🎯</div><h4>Goals</h4><ul><li>Design intelligent systems</li><li>Apply ML & deep learning</li><li>Solve real-world AI problems</li><li>Research & innovate</li></ul></div>
+      <div class="info-box"><div class="ib-icon">💼</div><h4>Careers (from Prolog)</h4><ul id="careers-ai"><li>⏳ Loading...</li></ul></div>
+    </div>
+    <h4 style="font-family:'Space Grotesk',sans-serif;margin-bottom:10px;">4-Year Plan (from Prolog)</h4>
+    <div class="years-grid" id="courses-ai"><div style="color:var(--muted);font-size:.85rem;font-style:italic;padding:8px 0">⏳ Loading from Prolog...</div></div>
+  </div>
+  <div id="tab-cs" class="tab-content">
+    <div class="info-grid">
+      <div class="info-box"><div class="ib-icon">🎯</div><h4>Goals</h4><ul><li>Build robust software systems</li><li>Design efficient algorithms</li><li>Master computer architecture</li><li>Develop secure networks</li></ul></div>
+      <div class="info-box"><div class="ib-icon">💼</div><h4>Careers (from Prolog)</h4><ul id="careers-cs"><li>⏳ Loading...</li></ul></div>
+    </div>
+    <h4 style="font-family:'Space Grotesk',sans-serif;margin-bottom:10px;">4-Year Plan (from Prolog)</h4>
+    <div class="years-grid" id="courses-cs"><div style="color:var(--muted);font-size:.85rem;font-style:italic;padding:8px 0">⏳ Loading from Prolog...</div></div>
+  </div>
+  <div id="tab-is" class="tab-content">
+    <div class="info-grid">
+      <div class="info-box"><div class="ib-icon">🎯</div><h4>Goals</h4><ul><li>Bridge IT and business</li><li>Design information systems</li><li>Analyze & visualize data</li><li>Lead digital transformation</li></ul></div>
+      <div class="info-box"><div class="ib-icon">💼</div><h4>Careers (from Prolog)</h4><ul id="careers-is"><li>⏳ Loading...</li></ul></div>
+    </div>
+    <h4 style="font-family:'Space Grotesk',sans-serif;margin-bottom:10px;">4-Year Plan (from Prolog)</h4>
+    <div class="years-grid" id="courses-is"><div style="color:var(--muted);font-size:.85rem;font-style:italic;padding:8px 0">⏳ Loading from Prolog...</div></div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div id="chat-page" class="page">
+  <div class="chat-layout">
+    <h2>Ask the AI Advisor</h2>
+    <p class="sub">Powered by Claude API routed through Flask /chat endpoint.</p>
+    <div class="quick-btns">
+      <button class="quick-btn" onclick="sendQuick('What is the difference between AI and CS programs?')">AI vs CS?</button>
+      <button class="quick-btn" onclick="sendQuick('What jobs can I get after IS program?')">IS careers?</button>
+      <button class="quick-btn" onclick="sendQuick('What math is needed for AI?')">Math for AI?</button>
+      <button class="quick-btn" onclick="sendQuick('Which program is best for beginners?')">Best for beginners?</button>
+    </div>
+    <div class="chat-box" id="chat-box">
+      <div class="msg bot"><div class="msg-name">AI Advisor (Claude via Flask)</div>
+        <div class="msg-bubble">👋 Hello! I'm your MUST IT guide. Ask me anything about AI, CS, or IS programs!</div></div>
+    </div>
+    <div class="chat-input-row">
+      <input id="chat-input" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button onclick="sendChat()">Send →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+  <div class="about-wrap">
+    <h2>System Architecture</h2>
+    <p class="intro">This expert system uses a 3-layer architecture: a Prolog knowledge base (32 production rules + facts), a Flask REST API as middleware, and a dynamic HTML/JS frontend.</p>
+    <h3 class="section-title">Architecture Diagram</h3>
+    <div class="arch-box">
+<span class="hl">[ Frontend ]</span>  index.html · HTML5 / CSS3 / JavaScript ES6+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│  HTTP Fetch API (JSON)<br>
+<span class="hl">[ Flask Backend ]</span>  app.py · Python 3<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── POST /recommend  <span class="comment">→ runs Prolog inference</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── GET  /programs   <span class="comment">→ queries all program facts</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── GET  /courses    <span class="comment">→ queries course/3 facts</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── GET  /careers    <span class="comment">→ queries career/2 facts</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;└── POST /chat       <span class="comment">→ calls Anthropic Claude API</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;│  subprocess / PySwip<br>
+<span class="hl">[ SWI-Prolog ]</span>  knowledge_base.pl<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── 32 IF-THEN production rules (score/4)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── program/2, career/2, course/4 facts<br>
+&nbsp;&nbsp;&nbsp;&nbsp;└── recommend/6 · compute_score/3 · max_program/4<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│  HTTPS<br>
+<span class="hl">[ Anthropic API ]</span>  claude-sonnet-4-20250514
+    </div>
+    <div class="stack-row">
+      <span class="stack-tag">SWI-Prolog</span><span class="stack-tag">Flask 3</span><span class="stack-tag">Flask-CORS</span>
+      <span class="stack-tag">Python 3</span><span class="stack-tag">HTML5</span><span class="stack-tag">CSS3</span>
+      <span class="stack-tag">JavaScript ES6+</span><span class="stack-tag">Claude API</span>
+    </div>
+    <h3 class="section-title">SWOT Analysis</h3>
+    <div class="swot-grid">
+      <div class="swot-box s"><h4>💪 Strengths</h4><ul><li>Transparent Prolog rules</li><li>AI chatbot (Claude API)</li><li>REST API extensible</li><li>All 3 programs covered</li></ul></div>
+      <div class="swot-box w"><h4>⚠️ Weaknesses</h4><ul><li>Requires local server setup</li><li>SWI-Prolog dependency</li><li>Static knowledge base</li></ul></div>
+      <div class="swot-box o"><h4>🚀 Opportunities</h4><ul><li>Cloud deployment (Railway)</li><li>Arabic language support</li><li>Portal integration</li></ul></div>
+      <div class="swot-box t"><h4>⚡ Threats</h4><ul><li>Server downtime</li><li>Outdated curriculum data</li><li>API cost limits</li></ul></div>
+    </div>
+    <p style="margin-top:1.5rem;font-size:.8rem;color:var(--muted);">AI 303 · Knowledge Representation · Spring 2026 · MUST Faculty of IT</p>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000';
+
+// ── QUIZ ──────────────────────────────────────────────────────────────────
+const questions=[
+  {q:"What topic excites you most?",opts:[["Mathematics & Logic","interest","mathematics_logic"],["Software & Systems","interest","systems_hardware"],["Business & Management","interest","business_management"],["All equally","interest","all_equal"]]},
+  {q:"Which activity would you enjoy?",opts:[["Training an AI model","activity","training_ai_model"],["Building an app from scratch","activity","building_app"],["Designing a business system","activity","designing_biz_system"],["Not sure yet","activity","not_sure"]]},
+  {q:"How do you feel about mathematics?",opts:[["Love it — my strength","math_feeling","love_math"],["It's fine, manageable","math_feeling","its_fine"],["Prefer applied/business math","math_feeling","applied_math"],["Not a fan","math_feeling","not_a_fan"]]},
+  {q:"What is your dream career?",opts:[["AI Researcher / Data Scientist","career_goal","ai_researcher"],["Software Engineer / DevOps","career_goal","software_engineer"],["IT Manager / Business Analyst","career_goal","it_manager"],["Still figuring out","career_goal","still_figuring"]]},
+  {q:"Which project sounds most interesting?",opts:[["A chatbot that learns from data","project","chatbot_ai"],["A secure social media platform","project","social_media_platform"],["An ERP system for a company","project","erp_system"],["A simple website","project","simple_website"]]},
+  {q:"How do you feel about programming?",opts:[["Love algorithms & problem solving","coding_feeling","love_algorithms"],["Love building full projects","coding_feeling","love_building"],["Prefer using tools over coding","coding_feeling","prefer_tools"],["Just starting to learn","coding_feeling","just_starting"]]},
+  {q:"Which skill do you want to develop most?",opts:[["Pattern recognition & reasoning","skill_develop","pattern_reasoning"],["System design & architecture","skill_develop","system_design"],["Data analysis & reporting","skill_develop","data_analysis"],["All of them","skill_develop","all_skills"]]},
+  {q:"Which industry fascinates you?",opts:[["Healthcare AI / Autonomous vehicles","industry","healthcare_ai"],["Gaming / Cybersecurity / Cloud","industry","gaming_cybersecurity"],["Finance / Retail / Government IT","industry","finance_retail"],["No preference","industry","no_preference"]]},
+];
+let cur=0,answers={},selected=null;
+
+function renderQuiz(){
+  if(cur>=questions.length){submitQuiz();return;}
+  document.getElementById('prog-fill').style.width=((cur/questions.length)*100)+'%';
+  const q=questions[cur],L='ABCD';
+  document.getElementById('quiz-body').innerHTML=`
+    <div class="q-card">
+      <div class="q-num">Question ${cur+1} / ${questions.length}  ·  Prolog Inference Engine</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${q.opts.map((o,i)=>`<button class="opt-btn" onclick="selectOpt(${i},'${o[1]}','${o[2]}')" id="opt${i}"><span class="opt-letter">${L[i]}</span>${o[0]}</button>`).join('')}</div>
+      <div class="q-nav">
+        <button class="btn-sec" onclick="prevQ()" ${cur===0?'disabled':''}>← Back</button>
+        <button class="btn-next" onclick="nextQ()">${cur===questions.length-1?'Get Result →':'Next →'}</button>
+      </div>
+    </div>`;
+  selected=null;
+}
+
+function selectOpt(i,attr,val){document.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));document.getElementById('opt'+i).classList.add('selected');selected={attr,val};}
+function nextQ(){if(!selected){alert('Please choose an option.');return;}answers[selected.attr]=selected.val;cur++;renderQuiz();}
+function prevQ(){if(cur>0){cur--;renderQuiz();}}
+
+async function submitQuiz(){
+  document.getElementById('prog-fill').style.width='100%';
+  document.getElementById('quiz-body').innerHTML=`<div class="q-card" style="text-align:center;padding:40px;"><p style="font-size:1.5rem">⚙️</p><p style="color:var(--muted);margin-top:.8rem">Running Prolog forward chaining...<br><small style="color:#aaa">POST /recommend → Flask → SWI-Prolog</small></p></div>`;
+  try{
+    const res=await fetch(`${API}/recommend`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers})});
+    if(!res.ok) throw new Error('Flask error');
+    showResult(await res.json());
+  }catch(e){showResult(localInfer(answers));}
+}
+
+// Local JS fallback (mirrors Prolog rules)
+const R={interest:{mathematics_logic:{ai:3},systems_hardware:{cs:3},business_management:{is:3},all_equal:{ai:1,cs:1,is:1}},activity:{training_ai_model:{ai:3},building_app:{cs:3},designing_biz_system:{is:3},not_sure:{}},math_feeling:{love_math:{ai:3},its_fine:{cs:2},applied_math:{is:2},not_a_fan:{is:1}},career_goal:{ai_researcher:{ai:3},software_engineer:{cs:3},it_manager:{is:3},still_figuring:{}},project:{chatbot_ai:{ai:3},social_media_platform:{cs:3},erp_system:{is:3},simple_website:{cs:1}},coding_feeling:{love_algorithms:{ai:3},love_building:{cs:3},prefer_tools:{is:2},just_starting:{}},skill_develop:{pattern_reasoning:{ai:3},system_design:{cs:3},data_analysis:{is:3},all_skills:{ai:1,cs:1,is:1}},industry:{healthcare_ai:{ai:3},gaming_cybersecurity:{cs:3},finance_retail:{is:3},no_preference:{}}};
+function localInfer(ans){let s={ai:0,cs:0,is:0};for(const[a,v]of Object.entries(ans)){const pts=(R[a]||{})[v]||{};for(const[p,pt]of Object.entries(pts))s[p]+=pt;}const tot=s.ai+s.cs+s.is||1;const best=Object.entries(s).sort((a,b)=>b[1]-a[1])[0];const n={ai:'Artificial Intelligence',cs:'Computer Science',is:'Information Systems'};const d={ai:'You think analytically and love solving complex problems — AI is your best fit!',cs:'You love building things systematically — CS is your best fit!',is:'You balance tech and business thinking — IS is your best fit!'};return{recommendation:n[best[0]],program_code:best[0],best_score:best[1],scores:{ai:{score:s.ai,percent:Math.round(s.ai/tot*100)},cs:{score:s.cs,percent:Math.round(s.cs/tot*100)},is:{score:s.is,percent:Math.round(s.is/tot*100)}},description:d[best[0]],careers:[],_local:true};}
+
+function showResult(d){
+  const prog=d.program_code,em={ai:'🤖',cs:'💻',is:'📊'},cl={ai:'#2563eb',cs:'#059669',is:'#7c3aed'};
+  const {ai,cs,is}=d.scores;
+  const src=d._local?'⚠️ Flask offline — JS fallback inference (mirrors Prolog rules)':'✅ Prolog inference engine via Flask API';
+  const careers=(d.careers||[]).map(c=>`<span class="career-tag">${c}</span>`).join('');
+  document.getElementById('quiz-body').innerHTML=`
+    <div class="result-card">
+      <div class="result-emoji">${em[prog]}</div>
+      <h3>Best Fit:</h3>
+      <span class="result-label" style="background:${cl[prog]}18;color:${cl[prog]}">${d.recommendation}</span>
+      <p>${d.description}</p>
+      ${careers?`<div class="career-tags">${careers}</div>`:''}
+      <div class="score-row">
+        <div class="score-item ai-s"><div class="s-name">🤖 AI</div><div class="s-bar"><div class="s-fill" style="width:${ai.percent}%"></div></div><div class="s-pct">${ai.percent}%</div></div>
+        <div class="score-item cs-s"><div class="s-name">💻 CS</div><div class="s-bar"><div class="s-fill" style="width:${cs.percent}%"></div></div><div class="s-pct">${cs.percent}%</div></div>
+        <div class="score-item is-s"><div class="s-name">📊 IS</div><div class="s-bar"><div class="s-fill" style="width:${is.percent}%"></div></div><div class="s-pct">${is.percent}%</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-retake" onclick="resetQuiz()">Retake Quiz</button>
+        <button class="btn-explore" onclick="showProgram('${prog}')">Explore ${d.recommendation} →</button>
+      </div>
+      <p class="source-badge">${src}</p>
+    </div>`;
+}
+function resetQuiz(){cur=0;answers={};selected=null;renderQuiz();}
+
+// ── PROGRAMS ──────────────────────────────────────────────────────────────
+async function loadPrograms(){
+  try{
+    const res=await fetch(`${API}/programs`);
+    if(!res.ok)throw new Error();
+    const data=await res.json();
+    for(const[prog,info]of Object.entries(data)){
+      const ul=document.getElementById(`careers-${prog}`);
+      if(ul&&info.careers)ul.innerHTML=info.careers.map(c=>`<li>${c}</li>`).join('');
+      const grid=document.getElementById(`courses-${prog}`);
+      if(grid&&info.courses)grid.innerHTML=Object.entries(info.courses).map(([yr,cs])=>`<div class="year-row"><div class="yr-label">Year ${yr}</div><div class="yr-courses">${Array.isArray(cs)?cs.join(' · '):cs}</div></div>`).join('');
+    }
+  }catch{
+    // Static fallback
+    const fb={ai:{1:'Mathematics I · Programming Fundamentals · Introduction to AI · Statistics',2:'Data Structures · Algorithms · Database Systems · OOP · Logic',3:'Machine Learning · Neural Networks · Computer Vision · NLP · Expert Systems',4:'Deep Learning · Robotics · AI Ethics · Graduation Project I & II'},cs:{1:'Mathematics · Programming I & II · Computer Architecture · Digital Logic',2:'Data Structures · OOP · Operating Systems · Databases · Web Development',3:'Software Engineering · Networking · Algorithms · Cybersecurity · Mobile Dev',4:'Cloud Computing · Distributed Systems · Software Testing · Graduation Project'},is:{1:'Mathematics · Introduction to IS · Management Principles · Programming',2:'Database Systems · Systems Analysis · Accounting · Statistics · Web Design',3:'ERP Systems · Business Intelligence · E-Commerce · Project Management',4:'Digital Transformation · Decision Support · IT Governance · Graduation Project'}};
+    const fc={ai:['AI Engineer','Data Scientist','ML Researcher','NLP Specialist','Computer Vision Engineer'],cs:['Software Engineer','Backend Developer','Network Engineer','Cybersecurity Analyst','DevOps Engineer'],is:['Systems Analyst','BI Developer','ERP Consultant','IT Manager','Data Analyst']};
+    for(const[prog,years]of Object.entries(fb)){
+      const ul=document.getElementById(`careers-${prog}`);if(ul)ul.innerHTML=fc[prog].map(c=>`<li>${c}</li>`).join('');
+      const grid=document.getElementById(`courses-${prog}`);if(grid)grid.innerHTML=Object.entries(years).map(([yr,cs])=>`<div class="year-row"><div class="yr-label">Year ${yr}</div><div class="yr-courses">${cs}</div></div>`).join('');
+    }
+  }
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));document.getElementById('nav-'+id).classList.add('active');if(id==='quiz')renderQuiz();}
+function showProgram(p){showPage('programs');switchTab(p);}
+function switchTab(t){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.querySelector('.tab-btn.'+t).classList.add('active');document.getElementById('tab-'+t).classList.add('active');}
+
+// ── CHATBOT ───────────────────────────────────────────────────────────────
+let chatHistory=[];
+async function sendChat(){
+  const inp=document.getElementById('chat-input');const msg=inp.value.trim();if(!msg)return;
+  inp.value='';appendMsg('user',msg);chatHistory.push({role:'user',content:msg});
+  const tid=appendTyping();
+  try{
+    const res=await fetch(`${API}/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,history:chatHistory.slice(0,-1)})});
+    if(!res.ok)throw new Error();
+    const data=await res.json();removeTyping(tid);
+    const reply=data.reply||'Sorry, no response.';chatHistory.push({role:'assistant',content:reply});appendMsg('bot',reply);
+  }catch(e){removeTyping(tid);appendMsg('bot','⚠️ Flask offline. Run: python app.py — then set ANTHROPIC_API_KEY.');}
+}
+function sendQuick(msg){document.getElementById('chat-input').value=msg;sendChat();showPage('chat-page');}
+function appendMsg(role,text){const box=document.getElementById('chat-box');const div=document.createElement('div');div.className='msg '+role;div.innerHTML=`${role==='bot'?'<div class="msg-name">AI Advisor</div>':''}<div class="msg-bubble">${text}</div>`;box.appendChild(div);box.scrollTop=box.scrollHeight;}
+let tc=0;function appendTyping(){const box=document.getElementById('chat-box');const id='t'+(++tc);const d=document.createElement('div');d.className='msg bot';d.id=id;d.innerHTML='<div class="msg-name">AI Advisor</div><div class="typing"><span></span><span></span><span></span></div>';box.appendChild(d);box.scrollTop=box.scrollHeight;return id;}
+function removeTyping(id){const el=document.getElementById(id);if(el)el.remove();}
+
+renderQuiz();
+loadPrograms();
+</script>
+</body>
+</html>
